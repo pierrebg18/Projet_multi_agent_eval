@@ -1,0 +1,56 @@
+@startuml reseau_multi_agent
+title Réseau multi-agent de veille scientifique
+left to right direction
+skinparam componentStyle rectangle
+
+actor Utilisateur
+component "run_workflow\n(question, config)" as Entry
+component "Superviseur" as Supervisor
+component "Spécialiste articles" as Articles
+component "Spécialiste brevets" as Patents
+component "Spécialiste bibliographie" as Bibliography
+component "Rédacteur" as Writer
+component "Relecteur" as Reviewer
+component "Runtime\nLLM + génération structurée" as Runtime
+component "Index articles\nChroma + reranker" as ArticleIndex
+component "Index brevets\nChroma" as PatentIndex
+component "Index bibliographies\nBM25" as ReferenceIndex
+component "score(output, expected)" as Scoring
+component "baseline.py" as Baseline
+
+Utilisateur --> Entry : question
+Entry --> Supervisor : état initial
+
+Supervisor --> Articles : délègue une tâche
+Supervisor --> Patents : délègue une tâche
+Supervisor --> Bibliography : délègue une tâche
+Articles --> Runtime : appels LLM et rapport
+Patents --> Runtime : appels LLM et rapport
+Bibliography --> Runtime : appels LLM et rapport
+
+Articles --> ArticleIndex : recherche, liste, lecture
+Patents --> PatentIndex : recherche, liste, revendications
+Bibliography --> ReferenceIndex : recherche, citations, statistiques
+
+Articles --> Supervisor : rapport factuel cité
+Patents --> Supervisor : rapport factuel cité
+Bibliography --> Supervisor : rapport factuel cité
+Supervisor --> Supervisor : choisit le prochain spécialiste\nou termine la délégation
+
+Supervisor --> Writer : question + rapports
+Writer --> Runtime : génération de la note
+Writer --> Reviewer : note à vérifier
+Reviewer --> Runtime : vérification structurée
+Reviewer --> Writer : commentaires, au plus une révision
+Reviewer --> Entry : note finale
+
+Baseline ..> Entry : répète les questions du dataset
+Baseline ..> Scoring : évalue la note finale
+Scoring --> Runtime : juge LLM
+
+note right of Supervisor
+  Arrêt également lorsque le budget
+  d'appels ou de délégations est atteint.
+end note
+
+@enduml

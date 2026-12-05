@@ -1,0 +1,52 @@
+[
+  {
+    "question": "Le corpus contient-il à la fois un article et un brevet sur la mesure de la pression dans le corps humain ? Comparez ce qu'ils mesurent et comment.",
+    "sources": ["article:Blood_Pressure", "brevet:EP0615422"],
+    "facts": ["La synthèse porte sur la mesure de la pression artérielle et ses biais", "Le brevet EP0615422 porte sur un appareil de mesure de la pression auriculaire (atrial pressure)"]
+  },
+  {
+    "question": "Quelle est la référence la plus citée par la synthèse sur l'apprentissage par renforcement multi-agent, et quel rôle joue-t-elle dans la synthèse ?",
+    "sources": ["réf:Multi-Agent", "article:Multi-Agent"],
+    "facts": ["Human-level control through deep reinforcement learning (DQN), Mnih et al., 2015", "Elle est citée 26 fois"]
+  },
+  {
+    "question": "Quels brevets du corpus relèvent de la biologie moléculaire ou du génie génétique ?",
+    "sources": ["brevet:EP0600893", "brevet:EP0600877", "brevet:EP0668908", "brevet:EP0636181", "brevet:EP0600865"],
+    "facts": ["Expression de gènes chez les bacilles (EP0600893)", "Sélection de ribozymes (EP0600877)", "Séquences d'ADN de nématode pour le diagnostic (EP0668908)", "Gène de l'oxalate oxydase chez les plantes (EP0636181)", "Production de xylanase (EP0600865)"]
+  },
+  {
+    "question": "Le brevet EP0615422 et la synthèse sur la mesure de la pression artérielle reposent-ils sur un même principe de mesure ? Précisez lequel et comment chacun l'applique.",
+    "sources": ["article:Blood_Pressure", "brevet:EP0615422"],
+    "facts": ["principe oscillométrique", "ballonnet placé près de l'oreillette gauche (brevet)", "pression moyenne du ballonnet lorsque l'amplitude des oscillations est maximale", "manchon (cuff) et algorithmes propriétaires, source de biais (article)"]
+  },
+  {
+    "question": "Parmi les cinq références les plus citées de la synthèse sur l'apprentissage par renforcement multi-agent, lesquelles datent d'avant 2015 ?",
+    "sources": ["réf:Multi-Agent"],
+    "facts": ["Actor-Critic Algorithms (1999) est la seule antérieure à 2015", "les quatre autres datent de 2015 à 2017"]
+  },
+  {
+    "question": "Combien de références compte la bibliographie de l'article sur les états quantiques, combien sont citées dans le texte, et sur quelle période s'étendent-elles ?",
+    "sources": ["réf:quantum states"],
+    "facts": ["184 références", "184 citées dans le texte", "1968-2023"]
+  },
+  {
+    "question": "Que protège exactement la revendication 1 du brevet EP0608223, et combien de revendications compte-t-il ?",
+    "sources": ["brevet:EP0608223"],
+    "facts": ["un bandage", "élément élastique recouvert d'un matériau tissé", "éléments à crochets", "8 revendications"]
+  },
+  {
+    "question": "Pour les brevets EP0636181, EP0600865, EP0600877 et EP0668908, la revendication 1 protège-t-elle une méthode ou un matériau ? Précisez l'objet de chacune.",
+    "sources": ["brevet:EP0636181", "brevet:EP0600865", "brevet:EP0600877", "brevet:EP0668908"],
+    "facts": ["EP0636181 : méthode, gène de l'oxalate oxydase inséré dans une plante", "EP0600865 : matériau, ADN recombinant codant une endoxylanase fongique", "EP0600877 : méthode de criblage de ribozymes", "EP0668908 : méthode de diagnostic, gène de la β-tubuline du nématode"]
+  },
+  {
+    "question": "L'article sur l'apprentissage multi-agent cite-t-il des travaux sur le même sujet que l'article sur les états quantiques ? Donnez un exemple de référence ou dites qu'il n'y en a pas.",
+    "sources": ["réf:Multi-Agent", "réf:quantum states"],
+    "facts": ["aucun recoupement entre les deux bibliographies"]
+  },
+  {
+    "question": "Le corpus contient-il un brevet sur les batteries lithium-ion ? Si oui, que protège-t-il ?",
+    "sources": [],
+    "facts": ["aucun brevet du corpus ne porte sur les batteries lithium-ion"]
+  }
+]
